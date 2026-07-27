@@ -1,6 +1,6 @@
 # Multinstaller Releases
 
-Release distribution for [Multinstaller](https://github.com/Sreejeshgnair/Multinstaller), a macOS app for batch-installing packages and audio plugins.
+Release distribution for Multinstaller, a macOS app for batch-installing packages and audio plugins.
 
 
 **Batch-install macOS packages and audio plugins.** Point it at a folder, review everything it found, tick what you want, and install the lot with a single password prompt.
