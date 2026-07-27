@@ -52,10 +52,16 @@ No. Your files are never modified or moved. Packages are staged as temporary cop
 
 ## How It Works
 
-- **Scan** is shallow and instant. DMGs and ZIPs are listed as tiles without being opened. A selected archive is mounted/extracted only at install time (`hdiutil`, license prompts auto-accepted), so a folder with a 4 GB library still browses immediately. Mounts are released on quit.
-- **Install** builds one shell script for the whole batch and runs it as root through a single `osascript … with administrator privileges` call. That's why there's only one prompt: `system.privilege.admin` is `shared=false`, so the admin credential is only reusable inside one authorization session. A process per package would re-prompt every time.
-- The script writes progress markers to a file the app tails, driving the per-tile states live without a second prompt, and checks flag files between items so **Pause** and **Cancel** work.
-- Paths meet a shell exactly once, in that generated script, quoted with POSIX single-quote escaping. A hostile filename can't inject commands into a root shell.
-- Plugin bundles are copied with `ditto` and have quarantine stripped so the host DAW will load them.
-- Nested archives are handled recursively (a DMG inside a ZIP is mounted and scanned). A package delivered only as a custom vendor installer app is detected and surfaced for a one-click hand-off instead of silently producing nothing. No per-vendor scripting.
-- No password is ever typed into the app, stored, or passed to a shell. Authorization is handled by macOS.
+Scanning is shallow and instant. DMGs and ZIPs show up as tiles without being opened - a selected archive only gets mounted or extracted at install time (via hdiutil, with license prompts auto-accepted), so even a folder holding a 4 GB plugin library browses immediately. Mounts are released on quit.
+
+Install builds one shell script for the whole batch and runs it as root through a single osascript … with administrator privileges call. That's why there's only one prompt: system.privilege.admin is shared=false, so the admin credential is only reusable inside one authorization session. A process per package would mean re-prompting every time.
+
+That script writes progress markers to a file the app tails, which drives the per-tile states live without a second prompt, and it checks flag files between items so Pause and Cancel work mid-batch.
+
+Paths meet a shell exactly once, inside that generated script, quoted with POSIX single-quote escaping - so a hostile filename can't inject commands into a root shell.
+
+Plugin bundles are copied with ditto and have quarantine stripped so the host DAW will load them.
+
+Nested archives are handled recursively (a DMG inside a ZIP gets mounted and scanned). A package delivered only as a custom vendor installer app is detected and surfaced for a one-click hand-off instead of silently producing nothing - no per-vendor scripting required.
+
+No password is ever typed into the app, stored, or passed to a shell. Authorization is handled entirely by macOS.
